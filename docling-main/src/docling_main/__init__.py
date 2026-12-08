@@ -7,6 +7,7 @@ from docling.backend.pypdfium2_backend import PyPdfiumDocumentBackend
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import (
     EasyOcrOptions,
+    OcrMode,
     PdfPipelineOptions,
     RapidOcrOptions,
     TesseractOcrOptions,
@@ -50,26 +51,27 @@ def main() -> None:
         )
 
     pipeline_options = PdfPipelineOptions()
+    ocr_mode = OcrMode.FULL_PAGE if args.force_ocr else OcrMode.DEFAULT
     match args.ocr_engine:
         case OcrEngine.EASY_OCR:
             pipeline_options.ocr_options = EasyOcrOptions(
                 lang=["ja"],
-                force_full_page_ocr=args.force_ocr,
+                mode=ocr_mode,
             )
         case OcrEngine.RAPID_OCR:
             pipeline_options.ocr_options = RapidOcrOptions(
-                lang=["japanese"],
-                force_full_page_ocr=args.force_ocr,
+                lang=["japan"],
+                mode=ocr_mode,
             )
         case OcrEngine.TESSERACT_OCR:
             pipeline_options.ocr_options = TesseractOcrOptions(
                 lang=["jpn"],
-                force_full_page_ocr=args.force_ocr,
+                mode=ocr_mode,
             )
         case OcrEngine.VISION_OCR:
             pipeline_options.allow_external_plugins = True
             pipeline_options.ocr_options = VisionOcrOptions(
-                force_full_page_ocr=args.force_ocr,
+                mode=ocr_mode,
             )
         case _:
             raise ValueError(f"Unsupported OCR engine: {args.ocr_engine}.")

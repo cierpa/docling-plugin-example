@@ -117,7 +117,7 @@ class VisionOcrModel(BaseOcrModel):
                 ]
 
                 # pageオブジェクトを更新する。
-                self.post_process_cells(all_ocr_cells, page)
+                self.post_process_cells(all_ocr_cells, page, conv_res)
                 yield page
 
     @classmethod
