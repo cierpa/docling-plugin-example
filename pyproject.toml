@@ -6,3 +6,7 @@ dependencies = []
 
 [tool.uv.workspace]
 members = ["docling-plugin", "docling-main"]
+
+[tool.uv]
+# Supply-chain cooldown: ignore distributions uploaded within the last 3 days.
+exclude-newer = "3 days"
